@@ -4,11 +4,13 @@ import Post from './Post/Post'
 import MyPostsFormReduxForm from './MyPostForm'
 
 const MyPosts = (props) => {
+  console.log('MyPosts render')
   const onSubmit = (formData, dispatch, formProps) => {
     if (!formData.newPostText?.trim()) return
     props.addPost(formData.newPostText)
     formProps.reset()
   }
+
   let postsData = props.postsData.map((post) => (
     <Post
       key={post.id}
@@ -16,7 +18,6 @@ const MyPosts = (props) => {
       likeCount={post.likeCount}
     />
   ))
-
 
   return (
     <div className={classes.news}>
@@ -32,4 +33,3 @@ const MyPosts = (props) => {
 }
 
 export default MyPosts
-
