@@ -11,4 +11,8 @@ export default defineConfig({
     // без этого Vite при занятом 4200 молча уходит на 4201, и CORS ломается
     strictPort: true,
   },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.{js,jsx}'],
+  },
 })
