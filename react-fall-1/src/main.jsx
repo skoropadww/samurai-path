@@ -1,10 +1,12 @@
-import './index.css'
-import store from './redux/redux-store'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
 import { Provider } from 'react-redux'
-import App from './App'
+import { BrowserRouter } from 'react-router-dom'
 
+import './index.css'
+import App from './App'
+import store from './redux/redux-store'
+
+/** Точка входа: Router + Redux Provider + App. */
 const root = createRoot(document.getElementById('root'))
 
 root.render(

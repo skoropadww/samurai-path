@@ -1,27 +1,27 @@
 import React from 'react'
-import classes from './Dialogs.module.css'
-import { reduxForm } from 'redux-form'
-import { Field } from 'redux-form'
+import { Field, reduxForm } from 'redux-form'
+
 import { Textarea } from '../common/FormsControls/FormControls'
-import { required, maxLengthCreator } from '../../utils/validators/validators'
+import { maxLengthCreator, required } from '../../utils/validators/validators'
+import classes from './Dialogs.module.css'
 
-let maxLength100 = maxLengthCreator(100);
+const maxLength100 = maxLengthCreator(100)
 
+/** Форма отправки сообщения в диалогах. */
 const DialogsForm = (props) => {
+  return (
+    <form className={classes.messages_form} onSubmit={props.handleSubmit}>
+      <Field
+        name="message"
+        component={Textarea}
+        placeholder="Write your message here..."
+        validate={[required, maxLength100]}
+      />
+      <button type="submit">Send</button>
+    </form>
+  )
+}
 
-    return (
-      <form className={classes.messages_form} onSubmit={props.handleSubmit}>
-            <Field name={'message'} component={Textarea} 
-              placeholder="Write your message here..."
-              validate={[required, maxLength100]}
-            />
-            <button type="submit">Send</button>
-          </form>
-    )
-  }
-  
-  const DialogsFormReduxForm = reduxForm({
-    form: 'dialogs'
-  })(DialogsForm)
+const DialogsFormReduxForm = reduxForm({ form: 'dialogs' })(DialogsForm)
 
 export default DialogsFormReduxForm

@@ -1,18 +1,27 @@
 import React from 'react'
+import { connect } from 'react-redux'
+import { compose } from 'redux'
+
+import { withAuthRedirect } from '../../hoc/withAuthRedirect'
 import {
   follow,
-  unfollow,
-  setCurrentPage,
   getUsersThunkCreator,
+  setCurrentPage,
+  unfollow,
 } from '../../redux/users-reducer'
-import { connect } from 'react-redux'
-import Users from './Users'
+import {
+  getCurrentPage,
+  getFollowingInProgress,
+  getIsFetching,
+  getPageSize,
+  getTotalUsersCount,
+  getUsers,
+} from '../../redux/users-selectors'
 import Preloader from '../common/Preloader/Preloader'
-import { withAuthRedirect } from '../../hoc/withAuthRedirect'
-import { compose } from 'redux'
-import { getUsers, getPageSize, getTotalUsersCount, getCurrentPage, getIsFetching, getFollowingInProgress } from '../../redux/users-selectors'
+import Users from './Users'
 
-class UsersContainerClass extends React.Component {
+/** Контейнер Users: загрузка списка и смена страницы. */
+class UsersContainer extends React.Component {
   componentDidMount() {
     this.props.getUsersThunkCreator(this.props.currentPage, this.props.pageSize)
   }
@@ -26,33 +35,21 @@ class UsersContainerClass extends React.Component {
     return (
       <>
         {this.props.isFetching ? <Preloader /> : null}
-        <Users {...this.props} onPageChanged={this.onPageChanged}/>
+        <Users {...this.props} onPageChanged={this.onPageChanged} />
       </>
     )
   }
 }
 
-// let mapStateToProps = (state) => {
-//   return {
-//     users: state.usersPage.users,
-//     pageSize: state.usersPage.pageSize,
-//     totalUsersCount: state.usersPage.totalUsersCount,
-//     currentPage: state.usersPage.currentPage,
-//     isFetching: state.usersPage.isFetching,
-//     followingInProgress: state.usersPage.followingInProgress,
-//   }
-// }
-
-let mapStateToProps = (state) => {
-  return {
-    users: getUsers(state),
-    pageSize: getPageSize(state),
-    totalUsersCount: getTotalUsersCount(state),
-    currentPage: getCurrentPage(state),
-    isFetching: getIsFetching(state),
-    followingInProgress: getFollowingInProgress(state),
-  }
-}
+/** Данные берём через селекторы, а не напрямую из state.usersPage. */
+const mapStateToProps = (state) => ({
+  users: getUsers(state),
+  pageSize: getPageSize(state),
+  totalUsersCount: getTotalUsersCount(state),
+  currentPage: getCurrentPage(state),
+  isFetching: getIsFetching(state),
+  followingInProgress: getFollowingInProgress(state),
+})
 
 export default compose(
   connect(mapStateToProps, {
@@ -61,4 +58,5 @@ export default compose(
     setCurrentPage,
     getUsersThunkCreator,
   }),
-)(UsersContainerClass)
+  withAuthRedirect,
+)(UsersContainer)

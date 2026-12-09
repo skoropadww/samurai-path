@@ -1,3 +1,8 @@
+/**
+ * LEGACY: самописный store до Redux.
+ * Приложение его НЕ использует — рабочий store в redux-store.js.
+ * Файл оставлен как учебный пример из курса.
+ */
 import { profileReducer } from './profile-reducer';
 import { dialogsReducer } from './dialogs-reducer';
 import { sidebarReducer } from './sidebar-reducer';

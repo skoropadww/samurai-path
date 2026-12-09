@@ -1,31 +1,38 @@
 import React from 'react'
+import { connect } from 'react-redux'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { compose } from 'redux'
+
+import './index.css'
 import HeaderContainer from './components/Header/HeaderContainer'
 import SidebarContainer from './components/Sidebar/SidebarContainer'
 import ProfileContainer from './components/Profile/ProfileContainer'
 import DialogsContainer from './components/Dialogs/DialogsContainer'
+import UsersContainer from './components/Users/UsersContainer'
 import News from './components/News/News'
 import Music from './components/Music/Music'
 import Settings from './components/Settings/Settings'
-import UsersContainer from './components/Users/UsersContainer'
 import Login from './components/Login/Login'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import './index.css'
-import { initializeApp } from './redux/app-reducer'
-import { connect } from 'react-redux'
-import { withRouter } from './hoc/withRouter'
-import { compose } from 'redux'
 import Preloader from './components/common/Preloader/Preloader'
+import { withRouter } from './hoc/withRouter'
+import { initializeApp } from './redux/app-reducer'
 
+/**
+ * Корневой компонент приложения.
+ * До завершения initializeApp показываем Preloader,
+ * чтобы withAuthRedirect не редиректил раньше ответа auth/me.
+ */
 class App extends React.Component {
-    componentDidMount() {
-      this.props.initializeApp();
+  componentDidMount() {
+    this.props.initializeApp()
+  }
+
+  render() {
+    if (!this.props.initialized) {
+      return <Preloader />
     }
-    
-    render() {
-      if (!this.props.initialized) {
-        return <Preloader />
-      }
-      return (
+
+    return (
       <div className="app-wrapper">
         <HeaderContainer />
         <div className="container">
@@ -48,14 +55,11 @@ class App extends React.Component {
   }
 }
 
-const mapStateToProps = (state) => {
-  return {
-    initialized: state.app.initialized,
-  }
-}
+const mapStateToProps = (state) => ({
+  initialized: state.app.initialized,
+})
 
 export default compose(
   withRouter,
-  connect(mapStateToProps, { initializeApp })
-)(App);
-
+  connect(mapStateToProps, { initializeApp }),
+)(App)

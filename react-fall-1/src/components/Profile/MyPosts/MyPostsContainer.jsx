@@ -1,22 +1,19 @@
-import React from 'react'
-import MyPosts from './MyPosts'
-import { addPostActionCreator } from '../../../redux/profile-reducer'
 import { connect } from 'react-redux'
 
-let mapStateToProps = (state)=>{
-  return {
-    postsData: state.profilePage.postsData,
-  }
-}
+import { addPostActionCreator } from '../../../redux/profile-reducer'
+import MyPosts from './MyPosts'
 
-let mapDispatchToProps = (dispatch)=>{
-  return {
-    addPost: (newPostText)=>{
-      dispatch(addPostActionCreator(newPostText))
-    },
-  }
-}
+/** Контейнер постов: postsData из store + addPost. */
+const mapStateToProps = (state) => ({
+  postsData: state.profilePage.postsData,
+})
 
-const MyPostsContainer = connect(mapStateToProps, mapDispatchToProps)(MyPosts);
+const mapDispatchToProps = (dispatch) => ({
+  addPost: (newPostText) => {
+    dispatch(addPostActionCreator(newPostText))
+  },
+})
+
+const MyPostsContainer = connect(mapStateToProps, mapDispatchToProps)(MyPosts)
 
 export default MyPostsContainer

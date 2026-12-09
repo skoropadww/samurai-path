@@ -1,6 +1,8 @@
+// ===================== Action types =====================
 const SEND_MESSAGE = 'SEND-MESSAGE'
 
-let initialState = {
+// ===================== Initial state =====================
+const initialState = {
   dialogsData: [
     { id: 1, name: 'Dimuchka', avatar: 'https://i.pravatar.cc/150?img=11' },
     { id: 2, name: 'Vilat', avatar: 'https://i.pravatar.cc/150?img=12' },
@@ -18,26 +20,30 @@ let initialState = {
   ],
 }
 
+// ===================== Reducer =====================
+/** Редьюсер диалогов: список чатов и локальные сообщения. */
 export const dialogsReducer = (state = initialState, action) => {
   switch (action.type) {
     case SEND_MESSAGE: {
-      let newMessage = {
+      const newMessage = {
         id: Date.now(),
         message: action.newMessageText,
       }
+
       return {
         ...state,
         messagesData: [...state.messagesData, newMessage],
       }
     }
+
     default:
       return state
   }
 }
 
-export const sendMessageActionCreator = (newMessageText) => {
-  return {
-    type: SEND_MESSAGE,
-    newMessageText,
-  }
-}
+// ===================== Action creators =====================
+/** Добавить сообщение. Текст берётся из redux-form. */
+export const sendMessageActionCreator = (newMessageText) => ({
+  type: SEND_MESSAGE,
+  newMessageText,
+})

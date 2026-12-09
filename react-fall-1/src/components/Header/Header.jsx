@@ -1,8 +1,10 @@
 import React from 'react'
-import logoSrc from './logo.svg'
-import classes from './Header.module.css'
 import { NavLink } from 'react-router-dom'
 
+import logoSrc from './logo.svg'
+import classes from './Header.module.css'
+
+/** Шапка: логотип + блок логина / logout. */
 const Header = (props) => {
   return (
     <header className={classes.header}>
@@ -10,25 +12,21 @@ const Header = (props) => {
         <div className={classes.header_logo}>
           <img src={logoSrc} alt="logo" />
         </div>
+
         <div className={classes.login_block}>
-          {props.isAuth ? 
-          (
+          {props.isAuth ? (
             <div className={classes.user_info_block}>
-              <NavLink
-                className={classes.user_info}
-                to={`/profile/${props.userId}`}
-              >
+              <NavLink className={classes.user_info} to={`/profile/${props.userId}`}>
                 <img
                   className={classes.user_avatar}
-                  src={
-                    props.photoUrl ||
-                    `https://i.pravatar.cc/150?u=${props.userId}`
-                  }
+                  src={props.photoUrl || `https://i.pravatar.cc/150?u=${props.userId}`}
                   alt={props.login}
                 />
                 <span className={classes.login_name}>{props.login}</span>
               </NavLink>
-              <NavLink className={classes.login_btn}  onClick={props.logoutThunks} replace>
+
+              {/* NavLink здесь как кнопка: клик вызывает logoutThunks */}
+              <NavLink className={classes.login_btn} onClick={props.logoutThunks} to="#">
                 Logout
               </NavLink>
             </div>

@@ -1,11 +1,17 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+
 import classes from './ProfileStatus.module.css'
 
+/**
+ * Статус профиля на хуках.
+ * Локальный state нужен для режима редактирования,
+ * а props.status — источник правды с сервера.
+ */
 const ProfileStatusWithHooks = (props) => {
-
   const [editMode, setEditMode] = useState(false)
   const [status, setStatus] = useState(props.status)
 
+  // Синхронизируем локальный статус, когда пришёл новый с сервера/store
   useEffect(() => {
     setStatus(props.status)
   }, [props.status])
@@ -24,19 +30,24 @@ const ProfileStatusWithHooks = (props) => {
   }
 
   return (
-      <div className={classes.status}>
-          {!editMode ? (
-              <div className={classes.statusText}> 
-                  <span onDoubleClick={activateEditMode}>{props.status || 'No status'}</span>
-              </div>
-          ) : (
-              <div className={classes.statusInput}> 
-                  <input onChange={onStatusChange} autoFocus={true} onBlur={deactivateEditMode} type="text" value={status}/>
-              </div>
-          )}
-      </div>
-      )
-  
+    <div className={classes.status}>
+      {!editMode ? (
+        <div className={classes.statusText}>
+          <span onDoubleClick={activateEditMode}>{props.status || 'No status'}</span>
+        </div>
+      ) : (
+        <div className={classes.statusInput}>
+          <input
+            type="text"
+            value={status}
+            onChange={onStatusChange}
+            autoFocus
+            onBlur={deactivateEditMode}
+          />
+        </div>
+      )}
+    </div>
+  )
 }
 
-export default ProfileStatusWithHooks;
+export default ProfileStatusWithHooks

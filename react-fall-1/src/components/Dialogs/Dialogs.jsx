@@ -1,10 +1,14 @@
 import React from 'react'
-import classes from './Dialogs.module.css'
-import DialogItem from './DialogItem/DialogItem'
-import Message from './Message/Message'
-import { Navigate } from 'react-router-dom'
-import DialogsFormReduxForm from './DialogsForm'
 
+import DialogItem from './DialogItem/DialogItem'
+import DialogsFormReduxForm from './DialogsForm'
+import Message from './Message/Message'
+import classes from './Dialogs.module.css'
+
+/**
+ * Презентационный компонент диалогов.
+ * Авторизацию уже проверяет withAuthRedirect в контейнере.
+ */
 const Dialogs = (props) => {
   const addMessage = (formData, dispatch, formProps) => {
     if (!formData.message?.trim()) return
@@ -12,7 +16,7 @@ const Dialogs = (props) => {
     formProps.reset()
   }
 
-  let dialogsData = props.dialogsPage.dialogsData.map((dialog) => (
+  const dialogsElements = props.dialogsPage.dialogsData.map((dialog) => (
     <DialogItem
       key={dialog.id}
       name={dialog.name}
@@ -21,21 +25,15 @@ const Dialogs = (props) => {
     />
   ))
 
-  let messagesData = props.dialogsPage.messagesData.map((message) => (
+  const messagesElements = props.dialogsPage.messagesData.map((message) => (
     <Message key={message.id} message={message.message} />
   ))
 
-  if (!props.isAuth) {
-    return <Navigate to="/login" replace />
-  }
-
   return (
     <div className={classes.dialogs}>
-      <div className={classes.dialog}>
-        {dialogsData}
-      </div>
+      <div className={classes.dialog}>{dialogsElements}</div>
       <div className={classes.messages}>
-        {messagesData}
+        {messagesElements}
         <DialogsFormReduxForm onSubmit={addMessage} />
       </div>
     </div>
@@ -43,5 +41,3 @@ const Dialogs = (props) => {
 }
 
 export default Dialogs
-
-

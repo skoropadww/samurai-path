@@ -1,29 +1,19 @@
-import React from 'react'
-import Header from './Header'
 import { connect } from 'react-redux'
-import { toggleIsFetching, logoutThunks } from '../../redux/auth-reducer'
 
-class HeaderContainer extends React.Component {
-  componentDidMount() {
-    this.props.toggleIsFetching(true);
-  }
+import { logoutThunks } from '../../redux/auth-reducer'
+import Header from './Header'
 
-  render() {
-    return <Header {...this.props} />
-  }
-}
+/**
+ * Контейнер шапки.
+ * Auth-данные уже поднимает initializeApp в App,
+ * здесь только отображение и logout.
+ */
+const mapStateToProps = (state) => ({
+  isAuth: state.auth.isAuth,
+  login: state.auth.login,
+  userId: state.auth.userId,
+  photoUrl: state.auth.photoUrl,
+  isFetching: state.auth.isFetching,
+})
 
-const mapStateToProps = (state) => {
-  return {
-    isAuth: state.auth.isAuth,
-    login: state.auth.login,
-    userId: state.auth.userId,
-    photoUrl: state.auth.photoUrl,
-    isFetching: state.auth.isFetching,
-  }
-}
-
-export default connect(mapStateToProps, {
-  toggleIsFetching,
-  logoutThunks,
-})(HeaderContainer)
+export default connect(mapStateToProps, { logoutThunks })(Header)

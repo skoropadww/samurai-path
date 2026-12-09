@@ -1,17 +1,18 @@
 import React from 'react'
-import classes from './MyPosts.module.css'
-import Post from './Post/Post'
-import MyPostsFormReduxForm from './MyPostForm'
 
+import MyPostsFormReduxForm from './MyPostForm'
+import Post from './Post/Post'
+import classes from './MyPosts.module.css'
+
+/** Блок постов профиля: форма + список. */
 const MyPosts = (props) => {
-  console.log('MyPosts render')
   const onSubmit = (formData, dispatch, formProps) => {
     if (!formData.newPostText?.trim()) return
     props.addPost(formData.newPostText)
     formProps.reset()
   }
 
-  let postsData = props.postsData.map((post) => (
+  const postsElements = props.postsData.map((post) => (
     <Post
       key={post.id}
       massege={post.massege}
@@ -25,9 +26,7 @@ const MyPosts = (props) => {
         <h3>News</h3>
       </div>
       <MyPostsFormReduxForm onSubmit={onSubmit} />
-      <div className={classes.news_posts}>
-        {postsData}
-      </div>
+      <div className={classes.news_posts}>{postsElements}</div>
     </div>
   )
 }
