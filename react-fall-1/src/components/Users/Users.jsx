@@ -1,118 +1,59 @@
 import React from 'react'
-import s from './Users.module.css'
 import { NavLink } from 'react-router-dom'
+
+import Paginator from '../common/Paginator/Paginator'
+import s from './Users.module.css'
+
 const Users = (props) => {
-  let pagesCount = Math.ceil(props.totalUsersCount / props.pageSize) || 1
-  let pages = []
-
-  // показываем только «окно» из 10 страниц вокруг текущей
-  const portionSize = 10
-  let leftPage = Math.max(1, props.currentPage - Math.floor(portionSize / 2))
-  let rightPage = leftPage + portionSize - 1
-
-  if (rightPage > pagesCount) {
-    rightPage = pagesCount
-    leftPage = Math.max(1, rightPage - portionSize + 1)
-  }
-
-  for (let i = leftPage; i <= rightPage; i++) {
-    pages.push(i)
-  }
-
-  const toggleFollow = (u) => {
-    u.followed ? props.unfollow(u.id) : props.follow(u.id)
+  const toggleFollow = (user) => {
+    user.followed ? props.unfollow(user.id) : props.follow(user.id)
   }
 
   return (
     <div className={s.users}>
       <h1 className={s.title}>Users</h1>
-      <div className={s.pagination}>
-        {props.currentPage > 1 && (
-          <span
-            className={s.pageNav}
-            onClick={() => props.onPageChanged(props.currentPage - 1)}
-          >
-            ←
-          </span>
-        )}
 
-        {leftPage > 1 && (
-          <>
-            <span
-              className={props.currentPage === 1 ? s.selectedPage : ''}
-              onClick={() => props.onPageChanged(1)}
-            >
-              1
-            </span>
-            {leftPage > 2 && <span className={s.pageDots}>...</span>}
-          </>
-        )}
+      <Paginator
+        currentPage={props.currentPage}
+        totalItemsCount={props.totalUsersCount}
+        pageSize={props.pageSize}
+        onPageChanged={props.onPageChanged}
+      />
 
-        {pages.map((p) => (
-          <span
-            key={p}
-            className={props.currentPage === p ? s.selectedPage : ''}
-            onClick={() => props.onPageChanged(p)}
-          >
-            {p}
-          </span>
-        ))}
-
-        {rightPage < pagesCount && (
-          <>
-            {rightPage < pagesCount - 1 && <span className={s.pageDots}>...</span>}
-            <span
-              className={props.currentPage === pagesCount ? s.selectedPage : ''}
-              onClick={() => props.onPageChanged(pagesCount)}
-            >
-              {pagesCount}
-            </span>
-          </>
-        )}
-
-        {props.currentPage < pagesCount && (
-          <span
-            className={s.pageNav}
-            onClick={() => props.onPageChanged(props.currentPage + 1)}
-          >
-            →
-          </span>
-        )}
-      </div>
       <div className={s.list}>
-        {props.users.map((u) => (
-          <div key={u.id} className={s.user_wrap}>
+        {props.users.map((user) => (
+          <div key={user.id} className={s.user_wrap}>
             <div className={s.user_left}>
               <div className={s.user_photo}>
-                <NavLink to={'/profile/' + u.id}>
-                <img
-                  src={
-                    u.photos.small != null
-                      ? u.photos.small
-                      : 'https://i.pravatar.cc/150?u=' + u.id
-                  }
-                  alt={u.name}
-                />
+                <NavLink to={'/profile/' + user.id}>
+                  <img
+                    src={
+                      user.photos.small != null
+                        ? user.photos.small
+                        : 'https://i.pravatar.cc/150?u=' + user.id
+                    }
+                    alt={user.name}
+                  />
                 </NavLink>
               </div>
               <button
-                disabled={props.followingInProgress.includes(u.id)}
+                disabled={props.followingInProgress.includes(user.id)}
                 className={s.user_btn_follow}
-                onClick={() => toggleFollow(u)}
+                onClick={() => toggleFollow(user)}
               >
-                {u.followed ? 'Unfollow' : 'Follow'}
+                {user.followed ? 'Unfollow' : 'Follow'}
               </button>
             </div>
 
             <div className={s.user_right}>
               <div className={s.user_right_top}>
-                <span className={s.user_name}>{u.name}</span>
+                <span className={s.user_name}>{user.name}</span>
                 <div className={s.user_location}>
                   <span className={s.user_country}>{'country'}</span>
                   <span className={s.user_city}>{'city'}</span>
                 </div>
               </div>
-              <div className={s.user_status}>{u.status}</div>
+              <div className={s.user_status}>{user.status}</div>
             </div>
           </div>
         ))}
