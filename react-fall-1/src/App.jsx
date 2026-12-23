@@ -6,16 +6,25 @@ import { compose } from 'redux'
 import './index.css'
 import HeaderContainer from './components/Header/HeaderContainer'
 import SidebarContainer from './components/Sidebar/SidebarContainer'
-import ProfileContainer from './components/Profile/ProfileContainer'
-import DialogsContainer from './components/Dialogs/DialogsContainer'
-import UsersContainer from './components/Users/UsersContainer'
-import News from './components/News/News'
-import Music from './components/Music/Music'
-import Settings from './components/Settings/Settings'
-import Login from './components/Login/Login'
 import Preloader from './components/common/Preloader/Preloader'
 import { withRouter } from './hoc/withRouter'
 import { initializeApp } from './redux/app-reducer'
+import withSuspense from './hoc/withSuspense'
+
+
+const DialogsContainer = withSuspense(
+  React.lazy(() => import('./components/Dialogs/DialogsContainer')),
+)
+const ProfileContainer = withSuspense(
+  React.lazy(() => import('./components/Profile/ProfileContainer')),
+)
+const UsersContainer = withSuspense(
+  React.lazy(() => import('./components/Users/UsersContainer')),
+)
+const News = withSuspense(React.lazy(() => import('./components/News/News')))
+const Music = withSuspense(React.lazy(() => import('./components/Music/Music')))
+const Settings = withSuspense(React.lazy(() => import('./components/Settings/Settings')))
+const Login = withSuspense(React.lazy(() => import('./components/Login/Login')))
 
 /**
  * Корневой компонент приложения.
